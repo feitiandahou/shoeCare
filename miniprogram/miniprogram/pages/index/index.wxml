@@ -1,0 +1,64 @@
+<!--index.wxml 首页-->
+<scroll-view class="scrollarea" scroll-y type="list" enhanced show-scrollbar="{{false}}">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-box">
+      <image class="search-icon" src="/images/icon_search.png" mode="aspectFit"/>
+      <input class="search-input" placeholder="搜索清洗项目、优惠券" placeholder-class="search-placeholder" value="{{searchValue}}" bindinput="onSearchInput"/>
+    </view>
+  </view>
+
+  <!-- 轮播图 -->
+  <view class="banner-wrapper">
+    <swiper class="banner-swiper" indicator-dots="{{true}}" indicator-color="rgba(255,255,255,0.5)" indicator-active-color="#fff" autoplay="{{true}}" interval="{{3000}}" circular="{{true}}">
+      <swiper-item wx:for="{{banners}}" wx:key="id">
+        <view class="banner-item">
+          <image class="banner-image" src="{{item.image}}" mode="aspectFill"/>
+          <view class="banner-text">{{item.title}}</view>
+        </view>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 金刚区 -->
+  <view class="category-section card">
+    <view class="category-grid">
+      <view class="category-item" wx:for="{{categories}}" wx:key="id" bindtap="onCategoryTap" data-category="{{item.category}}">
+        <view class="category-icon-wrapper">
+          <image class="category-icon" src="{{item.icon}}" mode="aspectFit"/>
+        </view>
+        <text class="category-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 热门推荐 -->
+  <view class="section-header">
+    <view class="section-title">热门推荐</view>
+    <view class="section-more">查看更多</view>
+  </view>
+
+  <view class="service-list">
+    <view class="service-card card" wx:for="{{services}}" wx:key="id" bindtap="onServiceTap" data-id="{{item.id}}">
+      <view class="service-content">
+        <view class="service-thumb-wrapper">
+          <image class="service-thumb" src="{{item.image_url}}" mode="aspectFill"/>
+        </view>
+        <view class="service-info">
+          <text class="service-name">{{item.name}}</text>
+          <text class="service-desc">{{item.description}}</text>
+          <view class="service-bottom">
+            <view class="service-price">
+              <text class="price">¥{{item.price}}</text>
+              <text class="price-original" wx:if="{{item.original_price}}">¥{{item.original_price}}</text>
+            </view>
+            <view class="btn-order" catchtap="onOrderTap" data-id="{{item.id}}">去下单</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部留白 -->
+  <view style="height: 30rpx;"></view>
+</scroll-view>

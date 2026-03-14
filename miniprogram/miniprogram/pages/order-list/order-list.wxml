@@ -1,0 +1,47 @@
+<!--order-list.wxml 订单管理-->
+<view class="page-orders">
+  <!-- Tab 切换 -->
+  <view class="tab-bar">
+    <view class="tab-item {{currentTab === index ? 'active' : ''}}" wx:for="{{tabs}}" wx:key="index" data-index="{{index}}" bindtap="onTabTap">
+      <text>{{item.label}}</text>
+      <view class="tab-line" wx:if="{{currentTab === index}}"></view>
+    </view>
+  </view>
+
+  <!-- 订单列表 -->
+  <scroll-view class="order-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+    <block wx:if="{{orders.length > 0}}">
+      <view class="order-card card" wx:for="{{orders}}" wx:key="id">
+        <!-- 页眉 -->
+        <view class="order-header">
+          <text class="order-sn">订单号: {{item.order_sn}}</text>
+          <text class="order-status" style="color: {{item.statusColor}}">{{item.statusText}}</text>
+        </view>
+
+        <!-- 内容区 -->
+        <view class="order-body" bindtap="onOrderDetail" data-id="{{item.id}}">
+          <view class="order-service-name">{{item.serviceName}}</view>
+          <view class="order-meta">
+            <text class="order-time">{{item.createdTime}}</text>
+            <text class="order-amount">实付 <text class="price">¥{{item.total_price}}</text></text>
+          </view>
+        </view>
+
+        <!-- 页脚按钮 -->
+        <view class="order-footer">
+          <view class="btn-outline" wx:if="{{item.status === 0}}" catchtap="onCancelOrder" data-id="{{item.id}}">取消订单</view>
+          <view class="btn-outline" wx:if="{{item.status === 2}}">查看进度</view>
+          <view class="btn-solid" wx:if="{{item.status === 3}}" catchtap="onConfirmReceive" data-id="{{item.id}}">确认收货</view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{orders.length === 0}}">
+      <view class="empty-icon">📦</view>
+      <text class="empty-text">暂无订单</text>
+    </view>
+
+    <view style="height: 30rpx;"></view>
+  </scroll-view>
+</view>

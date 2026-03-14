@@ -1,0 +1,42 @@
+/**address-edit.wxss 编辑地址**/
+.page-address-edit {
+  min-height: 100vh;
+  background: #f5f5f5;
+}
+
+.form-card {
+  padding: 0;
+}
+.form-item {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 24rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+.form-item:last-child {
+  border-bottom: none;
+}
+.form-label {
+  width: 160rpx;
+  font-size: 28rpx;
+  color: #333;
+  flex-shrink: 0;
+}
+.form-input {
+  flex: 1;
+  font-size: 28rpx;
+  text-align: right;
+}
+.picker-text {
+  flex: 1;
+  font-size: 28rpx;
+  text-align: right;
+  color: #666;
+}
+.switch-item {
+  justify-content: space-between;
+}
+
+.save-wrapper {
+  padding: 40rpx;
+}

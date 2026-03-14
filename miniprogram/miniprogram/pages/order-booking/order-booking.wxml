@@ -1,0 +1,103 @@
+<!--order-booking.wxml 下单预约-->
+<view class="page-booking">
+  <!-- 地址选择区 -->
+  <view class="address-bar card" bindtap="onAddressTap">
+    <block wx:if="{{address}}">
+      <view class="address-info">
+        <view class="address-top">
+          <text class="address-name">{{address.contact_name}}</text>
+          <text class="address-phone">{{address.phone}}</text>
+        </view>
+        <view class="address-detail">{{address.province}}{{address.city}} {{address.detail_address}}</view>
+      </view>
+    </block>
+    <block wx:else>
+      <view class="address-empty">
+        <text class="address-empty-text">请选择收货地址</text>
+      </view>
+    </block>
+    <view class="address-arrow">
+      <text class="arrow-icon">›</text>
+    </view>
+  </view>
+
+  <!-- 服务选择 -->
+  <view class="card">
+    <view class="form-title">选择服务</view>
+    <picker mode="selector" range="{{services}}" range-key="name" value="{{currentServiceIndex}}" bindchange="onServiceChange">
+      <view class="picker-row">
+        <text class="picker-label">服务项目</text>
+        <view class="picker-value">
+          <text>{{services[currentServiceIndex].name || '请选择'}}</text>
+          <text class="arrow-icon">›</text>
+        </view>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 鞋靴信息 -->
+  <view class="card">
+    <view class="form-title">鞋靴信息</view>
+
+    <!-- 类型选择 -->
+    <view class="type-label">鞋靴类型</view>
+    <scroll-view scroll-x class="type-scroll">
+      <view class="type-tags">
+        <view class="type-tag {{currentTypeIndex === index ? 'active' : ''}}" wx:for="{{shoeTypes}}" wx:key="index" data-index="{{index}}" bindtap="onTypeTap">
+          {{item}}
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- 品牌 -->
+    <view class="form-row">
+      <text class="form-label">品牌</text>
+      <input class="form-input" placeholder="请输入品牌（选填）" value="{{brand}}" bindinput="onBrandInput"/>
+    </view>
+
+    <!-- 照片上传 -->
+    <view class="type-label">拍照上传原始状态（防纠纷）</view>
+    <view class="image-grid">
+      <view class="image-item" wx:for="{{images}}" wx:key="index">
+        <image class="upload-image" src="{{item}}" mode="aspectFill"/>
+        <view class="image-delete" catchtap="onDeleteImage" data-index="{{index}}">×</view>
+      </view>
+      <view class="image-item image-add" wx:if="{{images.length < maxImages}}" bindtap="onChooseImage">
+        <text class="add-icon">+</text>
+        <text class="add-text">添加照片</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 取件时间 -->
+  <view class="card">
+    <view class="form-title">取件时间</view>
+    <picker mode="selector" range="{{pickupTimes}}" value="{{pickupTimeIndex}}" bindchange="onPickupTimeChange">
+      <view class="picker-row">
+        <text class="picker-label">预约上门取件</text>
+        <view class="picker-value">
+          <text>{{pickupTimeIndex >= 0 ? pickupTimes[pickupTimeIndex] : '请选择时间'}}</text>
+          <text class="arrow-icon">›</text>
+        </view>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 备注 -->
+  <view class="card">
+    <view class="form-title">备注</view>
+    <textarea class="remark-input" placeholder="有什么需要告诉师傅的？" value="{{remark}}" bindinput="onRemarkInput" maxlength="200"/>
+  </view>
+
+  <!-- 留白给底部栏 -->
+  <view style="height: 140rpx;"></view>
+
+  <!-- 底部动作条 -->
+  <view class="bottom-bar">
+    <view class="bottom-price">
+      <text class="bottom-price-label">合计：</text>
+      <text class="price">¥{{totalPrice}}</text>
+    </view>
+    <view class="btn-pay" bindtap="onSubmit">立即支付</view>
+  </view>
+</view>
